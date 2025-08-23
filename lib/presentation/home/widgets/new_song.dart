@@ -1,3 +1,4 @@
+import 'package:feelify/core/configs/constants/app_urls.dart';
 import 'package:feelify/domain/entities/song/song.dart';
 import 'package:feelify/presentation/home/bloc/new_song_cubit.dart';
 import 'package:feelify/presentation/home/bloc/new_song_state.dart';
@@ -35,7 +36,29 @@ class NewSong extends StatelessWidget {
     return ListView.separated(
       scrollDirection: Axis.horizontal,
       itemBuilder: (context, index) {
-        return Column(children: []);
+        return SizedBox(
+          height: 160,
+          child: Column(
+            children: [
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: NetworkImage(
+                        AppURLs.coverFirestorage +
+                            song[index].artist +
+                            '-' +
+                            song[index].title +
+                            '.jpg' +
+                            AppURLs.mediaAlt,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
       },
       separatorBuilder: (context, index) => SizedBox(width: 14),
       itemCount: song.length,
