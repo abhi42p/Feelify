@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "871820718650",
+    "project_id": "feelify-5e08a",
+    "storage_bucket": "feelify-5e08a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871820718650:android:6c462099417bd9a6bb3b03",
+        "android_client_info": {
+          "package_name": "com.example.feelify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCN7zKCQNDhliT_PUUuuz86ExWg_Gh5gbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

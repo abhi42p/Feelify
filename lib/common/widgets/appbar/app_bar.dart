@@ -1,0 +1,34 @@
+import 'package:feelify/common/helpers/is_dark_mode.dart';
+import 'package:flutter/material.dart';
+
+class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final Widget? title;
+  final bool hideBackButton;
+
+  const BasicAppBar({super.key, this.hideBackButton = false, this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      centerTitle: true,
+      title: title ?? const Text(""),
+      leading: hideBackButton
+          ? null
+          : IconButton(
+              onPressed: () => Navigator.pop(context),
+              icon: Container(
+                decoration: BoxDecoration(shape: BoxShape.circle),
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: context.isDarkMode ? Colors.white : Colors.black,
+                ),
+              ),
+            ),
+    );
+  }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}

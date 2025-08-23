@@ -1,0 +1,94 @@
+import 'package:feelify/common/widgets/appbar/app_bar.dart';
+import 'package:feelify/core/configs/assets/app_images.dart';
+import 'package:feelify/core/configs/assets/app_vectors.dart';
+import 'package:feelify/presentation/home/widgets/new_song.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  HomePageState createState() => HomePageState();
+}
+
+class HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: BasicAppBar(
+        hideBackButton: true,
+        title: SvgPicture.asset(AppVectors.logo, height: 50, width: 50),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _homeTopCard(),
+            SizedBox(height: 30),
+            _tabs(),
+            SizedBox(
+              height: 50,
+              child: TabBarView(
+                controller: _tabController,
+                children: [NewSong(), Container(), Container()],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _homeTopCard() {
+    return Center(
+      child: SizedBox(
+        height: 140,
+        child: Stack(
+          children: [
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: SvgPicture.asset(AppVectors.homeTopCard),
+            ),
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 100),
+                child: Image.asset(AppImages.homeArtist),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tabs() {
+    return TabBar(
+      controller: _tabController,
+      tabs: const [
+        Text(
+          "New",
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+        Text(
+          "Trending",
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+        Text(
+          "Podcasts",
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+      ],
+    );
+  }
+}
