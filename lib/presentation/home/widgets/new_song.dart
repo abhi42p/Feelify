@@ -1,7 +1,10 @@
+import 'package:feelify/common/helpers/is_dark_mode.dart';
 import 'package:feelify/core/configs/constants/app_urls.dart';
+import 'package:feelify/core/configs/theme/app_colors.dart';
 import 'package:feelify/domain/entities/song/song.dart';
 import 'package:feelify/presentation/home/bloc/new_song_cubit.dart';
 import 'package:feelify/presentation/home/bloc/new_song_state.dart';
+import 'package:feelify/presentation/song_player/pages/song_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,29 +37,68 @@ class NewSong extends StatelessWidget {
 
   Widget _song(List<SongEntity> song) {
     return ListView.separated(
+      shrinkWrap: true,
       scrollDirection: Axis.horizontal,
       itemBuilder: (context, index) {
-        return SizedBox(
-          height: 160,
-          child: Column(
-            children: [
-              Expanded(
-                child: Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        AppURLs.coverFirestorage +
-                            song[index].artist +
-                            '-' +
-                            song[index].title +
-                            '.jpg' +
-                            AppURLs.mediaAlt,
+        return InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SongPlayerPage(songEntity: song[index]),
+              ),
+            );
+          },
+          child: SizedBox(
+            width: 160,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: NetworkImage(
+                          '${AppURLs.cover}${song[index].artist} - ${song[index].title}.jpg?${AppURLs.mediaAlt}',
+                        ),
+                      ),
+                    ),
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: Container(
+                        height: 40,
+                        width: 40,
+                        transform: Matrix4.translationValues(10, 10, 0),
+                        decoration: BoxDecoration(
+                          color: context.isDarkMode
+                              ? AppColors.darkGrey
+                              : AppColors.grey,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.play_arrow_rounded,
+                          color: context.isDarkMode
+                              ? Color(0xff959595)
+                              : Color(0xff555555),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                SizedBox(height: 10),
+                Text(
+                  song[index].title,
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  song[index].artist,
+                  style: TextStyle(fontWeight: FontWeight.w400, fontSize: 12),
+                ),
+              ],
+            ),
           ),
         );
       },

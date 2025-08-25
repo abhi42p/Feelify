@@ -2,6 +2,7 @@ import 'package:feelify/common/widgets/appbar/app_bar.dart';
 import 'package:feelify/core/configs/assets/app_images.dart';
 import 'package:feelify/core/configs/assets/app_vectors.dart';
 import 'package:feelify/presentation/home/widgets/new_song.dart';
+import 'package:feelify/presentation/home/widgets/play_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -34,15 +35,17 @@ class HomePageState extends State<HomePage>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _homeTopCard(),
-            SizedBox(height: 30),
+            SizedBox(height: 20),
             _tabs(),
+            SizedBox(height: 20,),
             SizedBox(
-              height: 50,
+              height: 260,
               child: TabBarView(
                 controller: _tabController,
                 children: [NewSong(), Container(), Container()],
               ),
             ),
+            PlayList(),
           ],
         ),
       ),

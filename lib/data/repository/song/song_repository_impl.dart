@@ -8,4 +8,9 @@ class SongRepositoryImpl extends SongRepository {
   Future<Either> getNewSong() async {
     return await sl<SongFirebaseService>().getNewSong();
   }
+
+  @override
+  Future<Either> getPlayList() async {
+    return await sl<SongFirebaseService>().getPlayList();
+  }
 }

@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 
 class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
+  final Widget? action;
   final bool hideBackButton;
 
-  const BasicAppBar({super.key, this.hideBackButton = false, this.title});
+  const BasicAppBar({
+    super.key,
+    this.hideBackButton = false,
+    this.title,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +20,7 @@ class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       centerTitle: true,
       title: title ?? const Text(""),
+      actions: [action ?? Container()],
       leading: hideBackButton
           ? null
           : IconButton(
