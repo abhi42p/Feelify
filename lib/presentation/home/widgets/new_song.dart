@@ -40,7 +40,7 @@ class NewSong extends StatelessWidget {
       shrinkWrap: true,
       scrollDirection: Axis.horizontal,
       itemBuilder: (context, index) {
-        return InkWell(
+        return GestureDetector(
           onTap: () {
             Navigator.push(
               context,

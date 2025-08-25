@@ -1,5 +1,7 @@
 import 'package:feelify/common/widgets/appbar/app_bar.dart';
+import 'package:feelify/common/widgets/fav_button/fav_button.dart';
 import 'package:feelify/core/configs/constants/app_urls.dart';
+import 'package:feelify/core/configs/theme/app_colors.dart';
 import 'package:feelify/domain/entities/song/song.dart';
 import 'package:feelify/presentation/song_player/bloc/song_player_cubit.dart';
 import 'package:feelify/presentation/song_player/bloc/song_player_state.dart';
@@ -72,10 +74,7 @@ class SongPlayerPage extends StatelessWidget {
             Text(songEntity.artist, style: TextStyle(fontSize: 16)),
           ],
         ),
-        IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.favorite_outline_rounded, size: 30),
-        ),
+        FavButton(songEntity: songEntity),
       ],
     );
   }
@@ -103,11 +102,49 @@ class SongPlayerPage extends StatelessWidget {
                     .toDouble(),
                 onChanged: (value) {},
               ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    formatDuration(
+                      context.read<SongPlayerCubit>().songPosition,
+                    ),
+                  ),
+                  Text(
+                    formatDuration(
+                      context.read<SongPlayerCubit>().songDuration,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              GestureDetector(
+                onTap: context.read<SongPlayerCubit>().playOrPause,
+                child: Container(
+                  height: 70,
+                  width: 70,
+                  decoration: const BoxDecoration(
+                    color: AppColors.darkGrey,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    context.read<SongPlayerCubit>().audioPlayer.playing
+                        ? Icons.pause
+                        : Icons.play_arrow,
+                  ),
+                ),
+              ),
             ],
           );
         }
-        return Container(height: 50, width: 50, color: Colors.red);
+        return Container();
       },
     );
+  }
+
+  String formatDuration(Duration duration) {
+    final minutes = duration.inMinutes.remainder(60);
+    final seconds = duration.inSeconds.remainder(60);
+    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 }

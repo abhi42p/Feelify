@@ -1,4 +1,5 @@
 import 'package:feelify/common/helpers/is_dark_mode.dart';
+import 'package:feelify/common/widgets/fav_button/fav_button.dart';
 import 'package:feelify/core/configs/theme/app_colors.dart';
 import 'package:feelify/domain/entities/song/song.dart';
 import 'package:feelify/presentation/home/bloc/play_list_cubit.dart';
@@ -62,7 +63,7 @@ class PlayList extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       itemBuilder: (context, index) {
-        return InkWell(
+        return GestureDetector(
           onTap: () {
             Navigator.push(
               context,
@@ -119,10 +120,7 @@ class PlayList extends StatelessWidget {
                 children: [
                   Text(song[index].duration.toString().replaceAll('.', ':')),
                   const SizedBox(width: 10),
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.favorite_outline_rounded),
-                  ),
+                  FavButton(songEntity: song[index]),
                 ],
               ),
             ],
