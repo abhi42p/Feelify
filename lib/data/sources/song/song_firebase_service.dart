@@ -14,6 +14,8 @@ abstract class SongFirebaseService {
   Future<Either> addOrRemoveFav(String songId);
 
   Future<bool> isFavSong(String songId);
+
+  Future<Either> getUserFavSong();
 }
 
 class SongFirebaseImpl extends SongFirebaseService {
@@ -124,6 +126,38 @@ class SongFirebaseImpl extends SongFirebaseService {
       }
     } catch (e) {
       return false;
+    }
+  }
+
+  @override
+  Future<Either> getUserFavSong() async {
+    try {
+      final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+      final FirebaseFirestore firebaseFirestore = FirebaseFirestore.instance;
+
+      var user = await firebaseAuth.currentUser;
+      List<SongEntity> favSong = [];
+      String uId = user!.uid;
+
+      QuerySnapshot favSnapshot = await firebaseFirestore
+          .collection('Users')
+          .doc(uId)
+          .collection('Favourites')
+          .get();
+      for (var element in favSnapshot.docs) {
+        String songId = element['songId'];
+        var song = await firebaseFirestore
+            .collection('Songs')
+            .doc(songId)
+            .get();
+        SongModel songModel = SongModel.fromJson(song.data()!);
+        songModel.isFav = true;
+        songModel.songId = songId;
+        favSong.add(songModel.toEntity());
+      }
+      return Right(favSong);
+    } catch (e) {
+      return const Left("An error occurred!, Please try again later");
     }
   }
 }

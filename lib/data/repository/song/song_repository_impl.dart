@@ -23,4 +23,9 @@ class SongRepositoryImpl extends SongRepository {
   Future<bool> isFavSong(String songId) async {
     return await sl<SongFirebaseService>().isFavSong(songId);
   }
+
+  @override
+  Future<Either> getUserFavSong() async {
+    return await sl<SongFirebaseService>().getUserFavSong();
+  }
 }

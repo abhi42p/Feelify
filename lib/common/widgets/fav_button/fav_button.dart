@@ -6,8 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FavButton extends StatelessWidget {
   final SongEntity songEntity;
+  final Function? function;
 
-  const FavButton({super.key, required this.songEntity});
+  const FavButton({super.key, required this.songEntity,this.function});
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +22,9 @@ class FavButton extends StatelessWidget {
                 context.read<FavButtonCubit>().favButtonUpdated(
                   songEntity.songId!,
                 );
+                if (function != null) {
+                  function!();
+                }
               },
               icon: songEntity.isFav
                   ? Icon(Icons.favorite_rounded)

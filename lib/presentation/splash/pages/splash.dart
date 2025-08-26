@@ -1,5 +1,5 @@
+import 'package:feelify/auth_gate.dart';
 import 'package:feelify/core/configs/assets/app_vectors.dart';
-import 'package:feelify/presentation/intro/pages/get_started.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -26,7 +26,7 @@ class _SplashPageState extends State<SplashPage> {
     await Future.delayed(const Duration(seconds: 2));
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const GetStartedPage()),
+      MaterialPageRoute(builder: (_) => const AuthGate()),
     );
   }
 }

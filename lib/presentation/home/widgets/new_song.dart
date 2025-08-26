@@ -20,10 +20,7 @@ class NewSong extends StatelessWidget {
         child: BlocBuilder<NewSongCubit, NewSongState>(
           builder: (context, state) {
             if (state is NewSongLoading) {
-              return Container(
-                alignment: Alignment.center,
-                child: CircularProgressIndicator(),
-              );
+              return Container();
             }
             if (state is NewSongLoaded) {
               return _song(state.song);

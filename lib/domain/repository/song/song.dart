@@ -8,4 +8,6 @@ abstract class SongRepository {
   Future<Either> addOrRemoveFav(String songId);
 
   Future<bool> isFavSong(String songId);
+
+  Future<Either> getUserFavSong();
 }
