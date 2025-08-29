@@ -1,6 +1,7 @@
 import 'package:feelify/common/widgets/appbar/app_bar.dart';
 import 'package:feelify/core/configs/assets/app_images.dart';
 import 'package:feelify/core/configs/assets/app_vectors.dart';
+import 'package:feelify/presentation/home/pages/liked_songs.dart';
 import 'package:feelify/presentation/home/widgets/new_song.dart';
 import 'package:feelify/presentation/home/widgets/play_list.dart';
 import 'package:feelify/presentation/profile/pages/profile.dart';
@@ -41,13 +42,12 @@ class HomePageState extends State<HomePage>
             _tabs(),
             SizedBox(height: 20),
             SizedBox(
-              height: 260,
+              height: 600,
               child: TabBarView(
                 controller: _tabController,
                 children: [NewSong(), Container(), Container()],
               ),
             ),
-            PlayList(),
           ],
         ),
       ),
@@ -97,7 +97,7 @@ class HomePageState extends State<HomePage>
     );
   }
 
-  Widget _BottomBar(){
+  Widget _BottomBar() {
     return BottomAppBar(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -109,12 +109,20 @@ class HomePageState extends State<HomePage>
                 MaterialPageRoute(builder: (_) => HomePage()),
               );
             },
-            icon: Icon(Icons.home_rounded,size: 30,),
+            icon: Icon(Icons.home_rounded, size: 30),
           ),
-          IconButton(onPressed: () {}, icon: Icon(Icons.search_rounded,size: 30,)),
           IconButton(
             onPressed: () {},
-            icon: Icon(Icons.queue_music_rounded,size: 30,),
+            icon: Icon(Icons.search_rounded, size: 30),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => LikedSongs()),
+              );
+            },
+            icon: Icon(Icons.favorite_rounded, size: 30),
           ),
           IconButton(
             onPressed: () {
@@ -123,7 +131,7 @@ class HomePageState extends State<HomePage>
                 MaterialPageRoute(builder: (_) => ProfilePage()),
               );
             },
-            icon: Icon(Icons.person_2_rounded,size: 30,),
+            icon: Icon(Icons.person_2_rounded, size: 30),
           ),
         ],
       ),

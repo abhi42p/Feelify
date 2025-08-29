@@ -1,7 +1,7 @@
+import 'package:feelify/auth_gate.dart';
 import 'package:feelify/core/configs/theme/app_theme.dart';
 import 'package:feelify/firebase_options.dart';
 import 'package:feelify/presentation/choose_mode/bloc/theme_cubit.dart';
-import 'package:feelify/presentation/splash/pages/splash.dart';
 import 'package:feelify/service_locator.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
           darkTheme: AppTheme.darkTheme,
           theme: AppTheme.lightTheme,
           themeMode: mode,
-          home: const SplashPage(),
+          home: const AuthGate(),
         ),
       ),
     );

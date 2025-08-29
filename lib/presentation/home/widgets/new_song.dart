@@ -4,6 +4,7 @@ import 'package:feelify/core/configs/theme/app_colors.dart';
 import 'package:feelify/domain/entities/song/song.dart';
 import 'package:feelify/presentation/home/bloc/new_song_cubit.dart';
 import 'package:feelify/presentation/home/bloc/new_song_state.dart';
+import 'package:feelify/presentation/home/widgets/play_list.dart';
 import 'package:feelify/presentation/song_player/pages/song_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,21 +14,28 @@ class NewSong extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => NewSongCubit()..getNewSong(),
-      child: SizedBox(
-        height: 200,
-        child: BlocBuilder<NewSongCubit, NewSongState>(
-          builder: (context, state) {
-            if (state is NewSongLoading) {
-              return Container();
-            }
-            if (state is NewSongLoaded) {
-              return _song(state.song);
-            }
-            return Container();
-          },
-        ),
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          BlocProvider(
+            create: (_) => NewSongCubit()..getNewSong(),
+            child: SizedBox(
+              height: 200,
+              child: BlocBuilder<NewSongCubit, NewSongState>(
+                builder: (context, state) {
+                  if (state is NewSongLoading) {
+                    return Container();
+                  }
+                  if (state is NewSongLoaded) {
+                    return _song(state.song);
+                  }
+                  return Container();
+                },
+              ),
+            ),
+          ),
+          PlayList(),
+        ],
       ),
     );
   }
@@ -47,7 +55,7 @@ class NewSong extends StatelessWidget {
             );
           },
           child: SizedBox(
-            width: 160,
+            width: 100,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
