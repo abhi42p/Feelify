@@ -7,6 +7,8 @@ class SongEntity {
   final Timestamp releaseDate;
   final bool isFav;
   final String? songId;
+  final String? cid;
+  final String? sid;
 
   SongEntity({
     required this.title,
@@ -15,5 +17,7 @@ class SongEntity {
     required this.releaseDate,
     required this.isFav,
     required this.songId,
+    required this.cid,
+    required this.sid,
   });
 }

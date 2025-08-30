@@ -66,7 +66,8 @@ class NewSong extends StatelessWidget {
                       image: DecorationImage(
                         fit: BoxFit.cover,
                         image: NetworkImage(
-                          '${AppURLs.cover}${song[index].artist} - ${song[index].title}.jpg?${AppURLs.mediaAlt}',
+                          // '${AppURLs.cover}${song[index].artist} - ${song[index].title}.jpg?${AppURLs.mediaAlt}',
+                          '${AppURLs.cover}${song[index].cid}.jpg',
                         ),
                       ),
                     ),

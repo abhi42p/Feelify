@@ -8,6 +8,8 @@ class SongModel {
   Timestamp? releaseDate;
   bool? isFav;
   String? songId;
+  String? cid;
+  String? sid;
 
   SongModel({
     required this.title,
@@ -16,6 +18,8 @@ class SongModel {
     required this.releaseDate,
     required this.isFav,
     required this.songId,
+    required this.cid,
+    required this.sid,
   });
 
   SongModel.fromJson(Map<String, dynamic> data) {
@@ -23,6 +27,8 @@ class SongModel {
     artist = data['artist'];
     duration = data['duration'];
     releaseDate = data['releaseDate'];
+    cid = data['cid'];
+    sid = data['sid'];
   }
 }
 
@@ -35,6 +41,8 @@ extension SongModelX on SongModel {
       releaseDate: releaseDate!,
       isFav: isFav!,
       songId: songId!,
+      cid: cid!,
+      sid: sid!,
     );
   }
 }

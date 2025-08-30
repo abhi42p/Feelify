@@ -26,7 +26,7 @@ class SongPlayerPage extends StatelessWidget {
       body: BlocProvider(
         create: (_) => SongPlayerCubit()
           ..loadSong(
-            '${AppURLs.song}${songEntity.artist} - ${songEntity.title}.mp3?${AppURLs.mediaAlt}',
+            '${AppURLs.song}${songEntity.sid}.mp3',
           ),
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -52,7 +52,7 @@ class SongPlayerPage extends StatelessWidget {
         image: DecorationImage(
           fit: BoxFit.cover,
           image: NetworkImage(
-            '${AppURLs.cover}${songEntity.artist} - ${songEntity.title}.jpg?${AppURLs.mediaAlt}',
+            '${AppURLs.cover}${songEntity.cid}.jpg',
           ),
         ),
       ),

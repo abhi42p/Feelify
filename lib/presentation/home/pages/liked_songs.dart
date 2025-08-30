@@ -70,7 +70,7 @@ class LikedSongs extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(20),
                                     image: DecorationImage(
                                       image: NetworkImage(
-                                        '${AppURLs.cover}${state.favSong[index].artist} - ${state.favSong[index].title}.jpg?${AppURLs.mediaAlt}',
+                                        '${AppURLs.cover}${state.favSong[index].cid}.jpg',
                                       ),
                                     ),
                                   ),
