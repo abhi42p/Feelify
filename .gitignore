@@ -43,3 +43,28 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase configuration (Sensitive keys, avoid committing these files)
+firebase.json
+firestore.indexes.json
+firestore.rules
+
+# Cloudinary Uploads (Replace this if needed, keep it ignored)
+uploads/
+
+# iOS-specific files
+# (Ignore the GoogleService-Info.plist for Firebase)
+ios/Runner/GoogleService-Info.plist
+ios/Podfile.lock
+ios/Flutter/Flutter.podspec
+ios/.symlinks/
+
+# Firebase setup (and other configuration files that should not be committed)
+google-services.json # Firebase Android config file (don't commit it)
+ios/Runner/GoogleService-Info.plist # Firebase iOS config file (don't commit it)
+
+# Flutter build outputs
+/build/
+*.apk
+*.app
+*.ipa
